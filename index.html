@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Psychometric Career & Stream Advisor</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background: #0f172a;
+            color: #f8fafc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 16px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 520px;
+            background: #1e293b;
+            border-radius: 20px;
+            padding: 24px;
+            border: 1px solid #334155;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            color: #38bdf8;
+            margin-bottom: 6px;
+        }
+
+        p.sub {
+            font-size: 0.88rem;
+            color: #94a3b8;
+            line-height: 1.4;
+        }
+
+        .btn-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .select-btn {
+            background: #334155;
+            border: 1px solid #475569;
+            border-radius: 12px;
+            padding: 16px;
+            color: #fff;
+            text-align: left;
+            cursor: pointer;
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .select-btn:hover {
+            background: #475569;
+            border-color: #38bdf8;
+        }
+
+        .select-btn h3 {
+            font-size: 1.05rem;
+            margin-bottom: 4px;
+            color: #f1f5f9;
+        }
+
+        .select-btn p {
+            font-size: 0.82rem;
+            color: #94a3b8;
+        }
+
+        /* Progress Bar */
+        .progress-track {
+            width: 100%;
+            height: 6px;
+            background: #334155;
+            border-radius: 3px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #38bdf8;
+            transition: width 0.3s ease;
+        }
+
+        /* Question Layout */
+        .q-card {
+            background: #0f172a;
+            border-radius: 14px;
+            padding: 20px;
+            border: 1px solid #334155;
+            margin-bottom: 20px;
+        }
+
+        .q-meta {
+            font-size: 0.75rem;
+            color: #38bdf8;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .q-title {
+            font-size: 1.1rem;
+            color: #f8fafc;
+            margin-bottom: 8px;
+        }
+
+        .q-desc {
+            font-size: 0.88rem;
+            color: #cbd5e1;
+            line-height: 1.5;
+        }
+
+        .opt-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .opt-btn {
+            background: #334155;
+            border: 1px solid #475569;
+            color: #f1f5f9;
+            padding: 12px 16px;
+            border-radius: 10px;
+            text-align: left;
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .opt-btn:hover {
+            border-color: #38bdf8;
+            background: #1e293b;
+        }
+
+        /* Results Display */
+        .result-card {
+            background: #0f172a;
+            border-radius: 14px;
+            padding: 20px;
+            border: 1px solid #38bdf8;
+            margin-bottom: 16px;
+        }
+
+        .res-headline {
+            font-size: 1.25rem;
+            color: #38bdf8;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .plain-explanation {
+            font-size: 0.92rem;
+            color: #e2e8f0;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .section-label {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .pill-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .pill {
+            background: #1e293b;
+            border: 1px solid #334155;
+            color: #38bdf8;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+        .breakdown-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.82rem;
+            color: #cbd5e1;
+            margin-bottom: 4px;
+        }
+
+        .bar-bg {
+            height: 6px;
+            background: #334155;
+            border-radius: 3px;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: #38bdf8;
+        }
+
+        .restart-btn {
+            width: 100%;
+            background: transparent;
+            border: 1px solid #475569;
+            color: #94a3b8;
+            padding: 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .restart-btn:hover {
+            color: #fff;
+            border-color: #cbd5e1;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1 id="header-title">Career Alignment Tool</h1>
+        <p class="sub" id="header-sub">Logical evaluation of problem-solving preferences and skill orientation.</p>
+    </header>
+
+    <!-- STEP 1: SELECT LEVEL -->
+    <div id="screen-selector" class="btn-stack">
+        <button class="select-btn" onclick="initAssessment('class10')">
+            <h3>Class 10th Student</h3>
+            <p>Determine the optimal subject stream (Science, Commerce, or Arts) based on your thinking habits.</p>
+        </button>
+
+        <button class="select-btn" onclick="initAssessment('class12')">
+            <h3>Class 11th & 12th Student</h3>
+            <p>Identify ideal college majors and vocational fields based on operational preferences.</p>
+        </button>
+
+        <button class="select-btn" onclick="initAssessment('degree')">
+            <h3>Degree Student</h3>
+            <p>Pinpoint high-fit professional career domains based on technical and workplace motivations.</p>
+        </button>
+    </div>
+
+    <!-- STEP 2: ASSESSMENT INTERFACE -->
+    <div id="screen-quiz" class="hidden">
+        <div class="progress-track">
+            <div id="progress-bar" class="progress-fill"></div>
+        </div>
+
+        <div class="q-card">
+            <div id="q-meta" class="q-meta">Scenario 1</div>
+            <div id="q-title" class="q-title">Task Heading</div>
+            <div id="q-desc" class="q-desc">Detailed work task scenario description goes here.</div>
+        </div>
+
+        <div id="opt-container" class="opt-group"></div>
+    </div>
+
+    <!-- STEP 3: ANALYTICAL RESULTS -->
+    <div id="screen-result" class="hidden">
+        <div class="result-card">
+            <div class="section-label">Primary Career Alignment</div>
+            <div id="res-headline" class="res-headline">Recommended Direction</div>
+            <div id="res-plain" class="plain-explanation">Simple language explanation goes here.</div>
+            
+            <div class="section-label">Best Fitting Paths</div>
+            <div id="res-pills" class="pill-group"></div>
+
+            <div class="section-label">Aptitude Vector Match</div>
+            <div id="res-bars"></div>
+        </div>
+
+        <button class="restart-btn" onclick="resetApp()">Start Over</button>
+    </div>
+</div>
+
+<script>
+    // -------------------------------------------------------------
+    // PSYCHOMETRIC & LOGICAL DATA ENGINE
+    // Evaluation Model:
+    // User response maps to specific Trait Score Vectors.
+    // Winning vector profile determines simple-language career advice.
+    // -------------------------------------------------------------
+
+    const dataset = {
+        class10: {
+            title: "Class 10 Stream Selector",
+            questions: [
+                {
+                    title: "Solving Complex Problems",
+                    desc: "When faced with a difficult real-world puzzle, which approach feels most natural to you?",
+                    options: [
+                        { label: "Understand the underlying rules, formulas, or natural laws behind it.", vector: { science: 3, commerce: 0, arts: 0 } },
+                        { label: "Calculate the practical costs, risks, and monetary efficiency involved.", vector: { science: 0, commerce: 3, arts: 0 } },
+                        { label: "Analyze how it impacts human feelings, society, and public communication.", vector: { science: 0, commerce: 0, arts: 3 } }
+                    ]
+                },
+                {
+                    title: "Preferred Reading Material",
+                    desc: "If given an free hour to read or watch a documentary, what topic draws your attention?",
+                    options: [
+                        { label: "Innovations in technology, space exploration, or medical discoveries.", vector: { science: 3, commerce: 0, arts: 0 } },
+                        { label: "Business success stories, market trends, or personal finance strategy.", vector: { science: 0, commerce: 3, arts: 0 } },
+                        { label: "Historical events, psychological behaviors, or global political affairs.", vector: { science: 0, commerce: 0, arts: 3 } }
+                    ]
+                },
+                {
+                    title: "Group Project Contribution",
+                    desc: "In a team assignment, what component do you naturally step up to handle?",
+                    options: [
+                        { label: "Technical research, data collection, or building the practical prototype.", vector: { science: 3, commerce: 0, arts: 0 } },
+                        { label: "Managing the budget, timeline, and organizing task allocations.", vector: { science: 0, commerce: 3, arts: 0 } },
+                        { label: "Designing the visual layout, crafting the narrative, and presenting.", vector: { science: 0, commerce: 0, arts: 3 } }
+                    ]
+                }
+            ],
+            outcomes: {
+                science: {
+                    name: "Science Stream (PCM / PCB)",
+                    explanation: "You have an analytical mind that wants to know **how things work**. You naturally focus on facts, logical rules, and natural cause-and-effect. This stream is right for you because you prefer solving structural or technical problems over theoretical writing or pure money management.",
+                    paths: ["Engineering & Tech", "Medicine & Healthcare", "Data Science", "Aviation & Space"]
+                },
+                commerce: {
+                    name: "Commerce Stream",
+                    explanation: "You have a practical mind focused on **value, trade, and organization**. You naturally think about money flow, efficiency, and real-world business decisions. This stream suits you because you like structured logic combined with practical financial impact.",
+                    paths: ["Chartered Accountancy", "Business Management", "Banking & Investments", "Fintech & Analytics"]
+                },
+                arts: {
+                    name: "Arts & Humanities Stream",
+                    explanation: "You have a human-focused mind that cares about **people, ideas, and expression**. You naturally look at why people behave the way they do and how society functions. This stream is best for you because you excel at communication, analysis of concepts, and creative thinking.",
+                    paths: ["Psychology & Counseling", "Law & Legal Studies", "Journalism & Media", "Design & Fine Arts"]
+                }
+            }
+        },
+
+        class12: {
+            title: "Class 11/12 Career Finder",
+            questions: [
+                {
+                    title: "Work Output Preference",
+                    desc: "What kind of tangible outcome gives you the highest sense of accomplishment?",
+                    options: [
+                        { label: "Building a working technical tool, engine, or software code base.", vector: { tech: 3, medical: 0, business: 0, legal: 0 } },
+                        { label: "Directly helping a person recover health or resolve a physical issue.", vector: { tech: 0, medical: 3, business: 0, legal: 0 } },
+                        { label: "Growing a project's revenue, user base, or operational scale.", vector: { tech: 0, medical: 0, business: 3, legal: 0 } },
+                        { label: "Establishing rules, fairness, and structured contractual agreements.", vector: { tech: 0, medical: 0, business: 0, legal: 3 } }
+                    ]
+                },
+                {
+                    title: "Comfort Under Pressure",
+                    desc: "What environment matches your ideal operating state?",
+                    options: [
+                        { label: "Quiet environments focused on deep individual problem-solving.", vector: { tech: 3, medical: 0, business: 0, legal: 0 } },
+                        { label: "High-stakes environments requiring physical care and high empathy.", vector: { tech: 0, medical: 3, business: 0, legal: 0 } },
+                        { label: "Fast-paced environments involving team negotiation and goals.", vector: { tech: 0, medical: 0, business: 3, legal: 0 } },
+                        { label: "Structured settings requiring strict logic, reading, and debate.", vector: { tech: 0, medical: 0, business: 0, legal: 3 } }
+                    ]
+                },
+                {
+                    title: "Core Skill Identity",
+                    desc: "Which core skill do you most rely on when facing challenges?",
+                    options: [
+                        { label: "Logical abstraction and systematic troubleshooting.", vector: { tech: 3, medical: 0, business: 0, legal: 0 } },
+                        { label: "Observation, biological science knowledge, and patient care.", vector: { tech: 0, medical: 3, business: 0, legal: 0 } },
+                        { label: "Persuasion, strategic decision making, and leadership.", vector: { tech: 0, medical: 0, business: 3, legal: 0 } },
+                        { label: "Critical analysis of documents, arguments, and guidelines.", vector: { tech: 0, medical: 0, business: 0, legal: 3 } }
+                    ]
+                }
+            ],
+            outcomes: {
+                tech: {
+                    name: "Engineering, Computing & Applied Technology",
+                    explanation: "You prefer systematically constructing systems. You are happiest when you convert ideas into concrete software, hardware, or structural builds through logical steps.",
+                    paths: ["Computer Science (B.Tech)", "Data Engineering", "Robotics", "Product Design"]
+                },
+                medical: {
+                    name: "Medicine, Life Sciences & Healthcare",
+                    explanation: "You prefer direct biological impact and human care. Your primary drive is understanding living systems and using scientific knowledge to heal or improve physical well-being.",
+                    paths: ["MBBS / Healthcare", "Biotechnology", "Pharmacy", "Clinical Research"]
+                },
+                business: {
+                    name: "Management, Marketing & Commerce",
+                    explanation: "You prefer organizational leadership and commercial expansion. You naturally focus on how teams collaborate, how markets respond, and how projects stay profitable.",
+                    paths: ["Business Administration (BBA)", "Digital Marketing", "International Business", "Entrepreneurship"]
+                },
+                legal: {
+                    name: "Law, Governance & Corporate Policy",
+                    explanation: "You prefer analytical reasoning around regulations, ethics, and structure. You excel at interpreting rules, crafting clear arguments, and ensuring operational fairness.",
+                    paths: ["Integrated Law (BA LLB)", "Corporate Law", "Public Policy", "Civil Services"]
+                }
+            }
+        },
+
+        degree: {
+            title: "Degree Domain Specialization Advisor",
+            questions: [
+                {
+                    title: "Daily Work Interest",
+                    desc: "Select the operational task you would find most engaging for a full day's work:",
+                    options: [
+                        { label: "Writing and optimizing code algorithms or data pipelines.", vector: { software: 3, strategy: 0, finance: 0 } },
+                        { label: "Designing product features, marketing plans, and user funnels.", vector: { software: 0, strategy: 3, finance: 0 } },
+                        { label: "Analyzing financial balances, market valuations, and yield models.", vector: { software: 0, strategy: 0, finance: 3 } }
+                    ]
+                },
+                {
+                    title: "Key Performance Metric",
+                    desc: "How would you prefer your performance to be evaluated?",
+                    options: [
+                        { label: "System stability, clean code architecture, and feature release speed.", vector: { software: 3, strategy: 0, finance: 0 } },
+                        { label: "Customer retention rate, brand reach, and product adoption growth.", vector: { software: 0, strategy: 3, finance: 0 } },
+                        { label: "Return on investment (ROI), profit margin, and financial safety.", vector: { software: 0, strategy: 0, finance: 3 } }
+                    ]
+                },
+                {
+                    title: "Preferred Tooling",
+                    desc: "Which set of professional tools sounds most satisfying to master?",
+                    options: [
+                        { label: "IDEs, Git, Cloud Architecture (AWS/Azure), and Terminal environments.", vector: { software: 3, strategy: 0, finance: 0 } },
+                        { label: "Product roadmaps, user interview frameworks, and analytics dashboards.", vector: { software: 0, strategy: 3, finance: 0 } },
+                        { label: "Financial modeling spreadsheets, valuation tools, and market trackers.", vector: { software: 0, strategy: 0, finance: 3 } }
+                    ]
+                }
+            ],
+            outcomes: {
+                software: {
+                    name: "Core Software Engineering & System Architecture",
+                    explanation: "Your operational focus is **pure technical execution**. You should target domain roles focused on constructing robust backend infrastructure, maintaining codebase quality, and deploying technical platforms.",
+                    paths: ["Full-Stack Developer", "Backend Systems Engineer", "DevOps & Cloud Architect", "AI Engineering"]
+                },
+                strategy: {
+                    name: "Product Strategy, Growth & Operations",
+                    explanation: "Your operational focus is **business-tech integration**. You sit between technical teams and end customers, ensuring the technology built actually solves user problems and drives business growth.",
+                    paths: ["Product Manager", "Growth Marketer", "Operations Lead", "UI/UX Strategist"]
+                },
+                finance: {
+                    name: "Corporate Finance, Fintech & Quantitative Analytics",
+                    explanation: "Your operational focus is **capital and quantitative efficiency**. You are best aligned with roles that analyze fiscal data, manage investments, and construct financial systems.",
+                    paths: ["Financial Analyst", "Quantitative Associate", "Fintech Manager", "Investment Banking Analyst"]
+                }
+            }
+        }
+    };
+
+    // -------------------------------------------------------------
+    // ENGINE STATE MANAGEMENT
+    // -------------------------------------------------------------
+    let activeStage = "";
+    let stepIndex = 0;
+    let accumulatedScores = {};
+
+    function initAssessment(stageKey) {
+        activeStage = stageKey;
+        stepIndex = 0;
+        accumulatedScores = {};
+
+        // UI Transition
+        document.getElementById('screen-selector').classList.add('hidden');
+        document.getElementById('screen-quiz').classList.remove('hidden');
+
+        document.getElementById('header-title').innerText = dataset[stageKey].title;
+        document.getElementById('header-sub').innerText = "Answer based on what actually feels natural to you, not what sounds prestigious.";
+
+        renderQuestion();
+    }
+
+    function renderQuestion() {
+        const stageData = dataset[activeStage];
+        const qData = stageData.questions[stepIndex];
+
+        // Update progress bar
+        const progressPct = (stepIndex / stageData.questions.length) * 100;
+        document.getElementById('progress-bar').style.width = progressPct + '%';
+
+        // Update Card Meta
+        document.getElementById('q-meta').innerText = `Question ${stepIndex + 1} of ${stageData.questions.length}`;
+        document.getElementById('q-title').innerText = qData.title;
+        document.getElementById('q-desc').innerText = qData.desc;
+
+        // Render Options
+        const optContainer = document.getElementById('opt-container');
+        optContainer.innerHTML = '';
+
+        qData.options.forEach(opt => {
+            const btn = document.createElement('button');
+            btn.className = 'opt-btn';
+            btn.innerText = opt.label;
+            btn.onclick = () => selectOption(opt.vector);
+            optContainer.appendChild(btn);
+        });
+    }
+
+    function selectOption(vector) {
+        // Accumulate mathematical vector weights
+        for (const [key, val] of Object.entries(vector)) {
+            accumulatedScores[key] = (accumulatedScores[key] || 0) + val;
+        }
+
+        stepIndex++;
+        const stageData = dataset[activeStage];
+
+        if (stepIndex < stageData.questions.length) {
+            renderQuestion();
+        } else {
+            computeAndDisplayResult();
+        }
+    }
+
+    function computeAndDisplayResult() {
+        document.getElementById('screen-quiz').classList.add('hidden');
+        document.getElementById('screen-result').classList.remove('hidden');
+
+        document.getElementById('header-title').innerText = "Alignment Analysis";
+        document.getElementById('header-sub').innerText = "Logic-driven evaluation based on your responses.";
+
+        const stageData = dataset[activeStage];
+
+        // Find primary matching key
+        let topKey = "";
+        let maxVal = -1;
+
+        for (const [key, val] of Object.entries(accumulatedScores)) {
+            if (val > maxVal) {
+                maxVal = val;
+                topKey = key;
+            }
+        }
+
+        const winnerData = stageData.outcomes[topKey];
+
+        // Display Plain Language Explanation
+        document.getElementById('res-headline').innerText = winnerData.name;
+        document.getElementById('res-plain').innerHTML = winnerData.explanation;
+
+        // Render Recommended Paths
+        const pillContainer = document.getElementById('res-pills');
+        pillContainer.innerHTML = '';
+        winnerData.paths.forEach(path => {
+            const pill = document.createElement('div');
+            pill.className = 'pill';
+            pill.innerText = path;
+            pillContainer.appendChild(pill);
+        });
+
+        // Render Score Breakdown
+        const barContainer = document.getElementById('res-bars');
+        barContainer.innerHTML = '';
+
+        // Calculate total score sum for percentage calculation
+        const totalPoints = Object.values(accumulatedScores).reduce((a, b) => a + b, 0) || 1;
+
+        for (const [key, val] of Object.entries(accumulatedScores)) {
+            const pct = Math.round((val / totalPoints) * 100);
+            const categoryName = stageData.outcomes[key].name;
+
+            const row = document.createElement('div');
+            row.innerHTML = `
+                <div class="breakdown-row">
+                    <span>${categoryName}</span>
+                    <span>${pct}% Fit</span>
+                </div>
+                <div class="bar-bg">
+                    <div class="bar-fill" style="width: ${pct}%"></div>
+                </div>
+            `;
+            barContainer.appendChild(row);
+        }
+    }
+
+    function resetApp() {
+        document.getElementById('screen-result').classList.add('hidden');
+        document.getElementById('screen-selector').classList.remove('hidden');
+
+        document.getElementById('header-title').innerText = "Career Alignment Tool";
+        document.getElementById('header-sub').innerText = "Logical evaluation of problem-solving preferences and skill orientation.";
+    }
+</script>
+</body>
+</html>
