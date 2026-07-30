@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unified Student Guidance Portal</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at top left, #0f172a, #090d16, #020617);
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Glassmorphism Container */
+        .app-container {
+            width: 100%;
+            max-width: 500px;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 28px;
+            padding: 28px 22px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8), 0 0 35px rgba(56, 189, 248, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+            width: 100%;
+        }
+
+        h1 {
+            font-size: 1.75rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #38bdf8 0%, #10b981 50%, #f59e0b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 6px;
+            letter-spacing: -0.5px;
+            filter: drop-shadow(0 2px 8px rgba(56, 189, 248, 0.25));
+        }
+
+        p.subtitle {
+            font-size: 0.88rem;
+            color: #cbd5e1;
+            line-height: 1.4;
+            font-weight: 600;
+        }
+
+        /* CARD SELECTION GRIDS */
+        .grid-container {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .select-card {
+            background: rgba(30, 41, 59, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 18px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .select-card:hover {
+            transform: translateY(-3px);
+            border-color: #38bdf8;
+            background: rgba(30, 41, 59, 0.95);
+            box-shadow: 0 10px 25px rgba(56, 189, 248, 0.25);
+        }
+
+        .card-icon {
+            font-size: 1.8rem;
+            margin-bottom: 4px;
+        }
+
+        .card-heading {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .card-desc {
+            font-size: 0.82rem;
+            color: #94a3b8;
+            line-height: 1.4;
+        }
+
+        /* Progress Bar */
+        .progress-bar-container {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 4px;
+            margin-bottom: 18px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #38bdf8, #10b981, #f59e0b);
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        /* Interactive Scenario Card */
+        .card {
+            width: 100%;
+            background: rgba(15, 23, 42, 0.95);
+            border-radius: 22px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            margin-bottom: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+        }
+
+        .card-img-wrapper {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #38bdf8;
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 5px 11px;
+            border-radius: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+
+        .card-body {
+            padding: 18px;
+        }
+
+        .card-title {
+            font-size: 1.18rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 6px;
+        }
+
+        .card-text {
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            line-height: 1.5;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            width: 100%;
+        }
+
+        .btn-action {
+            flex: 1;
+            padding: 15px 8px;
+            border-radius: 16px;
+            border: none;
+            font-size: 0.95rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .btn-action:active {
+            transform: scale(0.96);
+        }
+
+        .btn-pass {
+            background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+            color: #ffffff;
+            box-shadow: 0 8px 20px rgba(239, 68, 68, 0.3);
+        }
+
+        .btn-pass:hover {
+            box-shadow: 0 10px 22px rgba(239, 68, 68, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .btn-love {
+            background: linear-gradient(135deg, #10b981 0%, #047857 100%);
+            color: #ffffff;
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-love:hover {
+            box-shadow: 0 10px 22px rgba(16, 185, 129, 0.5);
+            transform: translateY(-2px);
+        }
+
+        /* Results Display */
+        .result-box {
+            background: rgba(15, 23, 42, 0.95);
+            border-radius: 22px;
+            padding: 24px;
+            width: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+        }
+
+        .result-title {
+            font-size: 1.35rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #38bdf8, #10b981);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .result-desc {
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            margin-bottom: 20px;
+            line-height: 1.55;
+        }
+
+        .score-bar-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 14px;
+        }
+
+        .score-item {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .score-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #f1f5f9;
+        }
+
+        .score-track {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .score-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #38bdf8, #10b981);
+            border-radius: 4px;
+            transition: width 0.6s ease;
+        }
+
+        .tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .tag {
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            padding: 6px 12px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #38bdf8;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <header>
+        <h1 id="main-heading">Student Career Guidance</h1>
+        <p class="subtitle" id="sub-heading">Select your current educational level to start your assessment.</p>
+    </header>
+
+    <!-- LEVEL 1: MAIN STAGE SELECTOR (3 OPTIONS) -->
+    <div id="screen-main-options" class="grid-container">
+        <div class="select-card" onclick="openStage('class10')">
+            <div class="card-icon">🎯</div>
+            <div class="card-heading">Class 10th Students</div>
+            <div class="card-desc">Stream Selector Finder: Choose between Science, Commerce, or Arts/Humanities for Class 11th.</div>
+        </div>
+
+        <div class="select-card" onclick="openStage('class12')">
+            <div class="card-icon">🚀</div>
+            <div class="card-heading">Class 11th & 12th Students</div>
+            <div class="card-desc">Career Interest Finder: Discover college degrees & fields like Engineering, Medicine, Management, or Law.</div>
+        </div>
+
+        <div class="select-card" onclick="openStage('degree')">
+            <div class="card-icon">💻</div>
+            <div class="card-heading">Degree Students</div>
+            <div class="card-desc">Domain Interest Finder: Pinpoint specialized roles in Tech/IT, Business Management, or Fintech.</div>
+        </div>
+    </div>
+
+    <!-- LEVEL 2: SUB-FIELD SELECTOR FOR DEGREE STUDENTS (Optional Sub-step) -->
+    <div id="screen-degree-subfields" class="grid-container hidden">
+        <div class="select-card" onclick="startAssessment('degree', 'tech')">
+            <div class="card-icon">💻</div>
+            <div class="card-heading">Tech, CS & IT</div>
+            <div class="card-desc">AI, Apps, Cloud, Cyber Security, Big Data.</div>
+        </div>
+
+        <div class="select-card" onclick="startAssessment('degree', 'business')">
+            <div class="card-icon">💼</div>
+            <div class="card-heading">Business & Management</div>
+            <div class="card-desc">Product, Marketing, HR, Supply Chain, Strategy.</div>
+        </div>
+
+        <div class="select-card" onclick="startAssessment('degree', 'finance')">
+            <div class="card-icon">📈</div>
+            <div class="card-heading">Finance & Fintech</div>
+            <div class="card-desc">Investment Banking, Corporate Finance, Fintech, Equity Research.</div>
+        </div>
+    </div>
+
+    <!-- LEVEL 3: SCENARIO SWIPING INTERFACE -->
+    <div id="screen-cards" class="hidden" style="width: 100%;">
+        <div class="progress-bar-container">
+            <div id="progress-fill" class="progress-bar-fill"></div>
+        </div>
+
+        <div class="card">
+            <div class="card-img-wrapper">
+                <img id="card-img" src="" alt="Scenario Image">
+                <div id="badge" class="badge"></div>
+            </div>
+            <div class="card-body">
+                <div id="card-title" class="card-title"></div>
+                <div id="card-text" class="card-text"></div>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <button class="btn-action btn-pass" onclick="handleChoice(false)">✖ Not for me</button>
+            <button class="btn-action btn-love" onclick="handleChoice(true)">♥ Love the vibe</button>
+        </div>
+    </div>
+
+    <!-- LEVEL 4: RESULTS DISPLAY -->
+    <div id="screen-result" class="hidden" style="width: 100%;">
+        <div class="result-box">
+            <div id="res-title" class="result-title"></div>
+            <div id="res-desc" class="result-desc"></div>
+
+            <div id="breakdown-section">
+                <p style="font-size: 0.78rem; color: #cbd5e1; margin-bottom: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Your Match Breakdown:</p>
+                <div id="score-bars-container" class="score-bar-group"></div>
+
+                <div style="margin-top: 20px;">
+                    <p id="tag-header" style="font-size: 0.78rem; color: #cbd5e1; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Recommended Paths:</p>
+                    <div id="tag-container" class="tag-list"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // -------------------------------------------------------------
+    // COMPLETE DATABASE FOR ALL 3 STAGES
+    // -------------------------------------------------------------
+    const appDatabase = {
+        // --- CLASS 10TH STREAM SELECTOR ---
+        class10: {
+            title: "Class 10th Stream Finder",
+            subtitle: "Discover if Science, Commerce, or Arts suits your future goals.",
+            categories: {
+                "Science Stream": {
+                    desc: "You have a natural curiosity for how physical things, nature, space, technology, and human body mechanisms work.",
+                    options: ["Physics & Math (PCM)", "Biology & Healthcare (PCB)", "Computer Science", "Engineering Basics"]
+                },
+                "Commerce Stream": {
+                    desc: "You like understanding money, buying/selling products, how companies earn profits, and managing budgets.",
+                    options: ["Chartered Accountancy (CA)", "Business Studies", "Banking & Finance", "E-Commerce & Digital Business"]
+                },
+                "Arts & Humanities": {
+                    desc: "You enjoy creative expression, human behavior, history, writing, social impact, and communication.",
+                    options: ["Psychology & Counseling", "Media & Journalism", "Design & Arts", "Law & Civil Services"]
+                }
+            },
+            scenarios: [
+                { category: "Science Stream", title: "Space & Physics Experiments", desc: "Understanding why gravity works, building simple electrical circuits, and learning how rocket thrusters propel spacecraft.", img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80" },
+                { category: "Science Stream", title: "Human Biology & Healthcare", desc: "Studying how blood flows, how human cells fight off illnesses, and how doctors diagnose medicine.", img: "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=600&q=80" },
+                { category: "Commerce Stream", title: "Running a Small Shop Business", desc: "Calculating daily costs, pricing products so you make a profit, and keeping track of earnings.", img: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=600&q=80" },
+                { category: "Commerce Stream", title: "Understanding Stocks & Banks", desc: "Learning how bank savings accounts grow with interest and how people invest money in company shares.", img: "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&w=600&q=80" },
+                { category: "Arts & Humanities", title: "Writing Stories & News Articles", desc: "Creating engaging stories, reporting local news, or sharing ideas through creative blog posts.", img: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=600&q=80" },
+                { category: "Arts & Humanities", title: "Understanding Human Behavior", desc: "Exploring why people make choices, how emotions work, and helping others solve personal problems.", img: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80" }
+            ]
+        },
+
+        // --- CLASS 11TH & 12TH CAREER FINDER ---
+        class12: {
+            title: "Class 11/12 Career Finder",
+            subtitle: "Find the ideal degree and career path for college admission.",
+            categories: {
+                "Engineering & Tech": {
+                    desc: "Building physical bridges, robotics, coding software apps, or automotive engines.",
+                    options: ["B.Tech Computer Science", "Robotics Engineering", "Civil/Mechanical Degree", "AI & Data Science"]
+                },
+                "Medical & Life Sciences": {
+                    desc: "Curing patients, researching vaccines, animal healthcare, or dental sciences.",
+                    options: ["MBBS / Doctor", "B.Pharm / Pharmacy", "Biotechnology", "Veterinary Sciences"]
+                },
+                "Management & Business": {
+                    desc: "Leading teams, running startups, digital marketing, or organizing big events.",
+                    options: ["BBA / Management", "Hotel Management", "Event Management", "Entrepreneurship"]
+                },
+                "Design & Creative Arts": {
+                    desc: "UI/UX app design, fashion styling, animation, or architectural drafting.",
+                    options: ["B.Des Fashion Design", "UI/UX App Design", "Animation & VFX", "Architecture (B.Arch)"]
+                },
+                "Law & Public Policy": {
+                    desc: "Fighting cases in court, defending human rights, or advising corporate legal deals.",
+                    options: ["Integrated BA LLB", "Corporate Lawyer", "Cyber Law Specialist", "Civil Services / IAS"]
+                }
+            },
+            scenarios: [
+                { category: "Engineering & Tech", title: "Building Software & Apps", desc: "Writing lines of computer code to build mobile apps or online games.", img: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80" },
+                { category: "Medical & Life Sciences", title: "Lab Virus Research", desc: "Using high-powered microscopes to examine blood cells and test new medicinal compounds.", img: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=600&q=80" },
+                { category: "Management & Business", title: "Pitching a New Startup", desc: "Presenting a new product idea to investors to convince them to give you startup capital.", img: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=600&q=80" },
+                { category: "Design & Creative Arts", title: "App Design & Visuals", desc: "Choosing colors, layouts, and typography for popular consumer mobile apps.", img: "https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?auto=format&fit=crop&w=600&q=80" },
+                { category: "Law & Public Policy", title: "Debating Legal Cases", desc: "Studying law books to defend a client in court and argue for justice before a judge.", img: "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=600&q=80" }
+            ]
+        },
+
+        // --- DEGREE STUDENTS DOMAIN FINDER ---
+        degree: {
+            title: "Degree Domain Finder",
+            subtitle: "Select a major field to pinpoint specialized industry job roles.",
+            tech: {
+                categories: {
+                    "AI & Machine Learning": { desc: "Teaching computers how to make smart choices like ChatGPT.", options: ["AI Engineer", "ML Specialist", "Prompt Engineer"] },
+                    "Full-Stack Web Dev": { desc: "Designing beautiful websites and building backend databases.", options: ["Frontend Dev", "Backend Dev", "Full-Stack Engineer"] },
+                    "Cyber Security": { desc: "Protecting systems and databases from bad malicious hackers.", options: ["Ethical Hacker", "Security Analyst", "System Guard"] }
+                },
+                scenarios: [
+                    { category: "AI & Machine Learning", title: "Smart Chatbots", desc: "Training AI models to speak naturally and answer customer support questions.", img: "https://images.unsplash.com/photo-1677442136019-21780efad99a?auto=format&fit=crop&w=600&q=80" },
+                    { category: "Full-Stack Web Dev", title: "Connecting Web Systems", desc: "Writing server-side backend code that safely handles payments and user passwords.", img: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80" },
+                    { category: "Cyber Security", title: "Ethical Hacking Tests", desc: "Testing your own company software to spot security loopholes before criminals do.", img: "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&q=80" }
+                ]
+            },
+            business: {
+                categories: {
+                    "Product Management": { desc: "Leading tech and design teams to build great app features.", options: ["Product Manager", "Associate PM", "Product Planner"] },
+                    "Growth Marketing": { desc: "Running digital campaigns to get millions of active users.", options: ["Growth Marketer", "SEO Specialist", "Ad Campaign Lead"] },
+                    "HR & Talent Ops": { desc: "Recruiting top talent and maintaining happy workplace culture.", options: ["Recruiter", "HR Partner", "Talent Specialist"] }
+                },
+                scenarios: [
+                    { category: "Product Management", title: "Prioritizing App Features", desc: "Deciding which button or tool to build first based on customer feedback.", img: "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=600&q=80" },
+                    { category: "Growth Marketing", title: "Running Viral Ad Campaigns", desc: "Creating Instagram/Meta ads and tracking how many downloads they generate.", img: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80" },
+                    { category: "HR & Talent Ops", title: "Interviewing Candidates", desc: "Searching for top talent, interviewing candidates, and making job offers.", img: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80" }
+                ]
+            },
+            finance: {
+                categories: {
+                    "Investment Banking": { desc: "Helping multi-million dollar corporate mergers and stock market IPOs.", options: ["Investment Analyst", "M&A Specialist", "Valuation Lead"] },
+                    "Corporate Finance": { desc: "Managing internal company budgets, profits, and expense sheets.", options: ["Finance Manager", "Budget Analyst", "Financial Controller"] },
+                    "Fintech & Quant": { desc: "Using coding and math to build modern payment apps or crypto tech.", options: ["Fintech Specialist", "Quant Developer", "Crypto Analyst"] }
+                },
+                scenarios: [
+                    { category: "Investment Banking", title: "Valuing Companies", desc: "Calculating what a private startup is worth before a big corporation buys it.", img: "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&w=600&q=80" },
+                    { category: "Corporate Finance", title: "Setting Company Budgets", desc: "Allocating monthly budgets to sales, tech, and marketing teams.", img: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=600&q=80" },
+                    { category: "Fintech & Quant", title: "Automated Trading Scripts", desc: "Writing computer scripts that execute stock purchases in real-time.", img: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=600&q=80" }
+                ]
+            }
+        }
+    };
+
+    // -------------------------------------------------------------
+    // STATE MANAGEMENT
+    // -------------------------------------------------------------
+    let currentStage = "";
+    let activeData = null;
+    let activeScenarios = [];
+    let currentIndex = 0;
+    let scores = {};
+    let totalLikes = 0;
+
+    // -------------------------------------------------------------
+    // STAGE SELECTION FLOW
+    // -------------------------------------------------------------
+    function openStage(stageKey) {
+        currentStage = stageKey;
+
+        if (stageKey === 'degree') {
+            // Degree needs a subfield step (Tech, Business, or Finance)
+            document.getElementById('screen-main-options').classList.add('hidden');
+            document.getElementById('screen-degree-subfields').classList.remove('hidden');
+            document.getElementById('main-heading').innerText = "Select Degree Field";
+            document.getElementById('sub-heading').innerText = "Pick your degree area to explore matching career domains.";
+        } else {
+            // Directly start Class 10th or Class 11th/12th
+            startAssessment(stageKey, null);
+        }
+    }
+
+    function startAssessment(stageKey, subFieldKey) {
+        if (stageKey === 'degree') {
+            activeData = appDatabase.degree[subFieldKey];
+        } else {
+            activeData = appDatabase[stageKey];
+        }
+
+        activeScenarios = activeData.scenarios;
+        currentIndex = 0;
+        totalLikes = 0;
+
+        // Reset score object
+        scores = {};
+        Object.keys(activeData.categories).forEach(cat => {
+            scores[cat] = 0;
+        });
+
+        // UI View updates
+        document.getElementById('screen-main-options').classList.add('hidden');
+        document.getElementById('screen-degree-subfields').classList.add('hidden');
+        document.getElementById('screen-cards').classList.remove('hidden');
+
+        document.getElementById('main-heading').innerText = activeData.title || "Career Assessment";
+        document.getElementById('sub-heading').innerText = "Swipe or click 'Love the vibe' for tasks that sound exciting to you!";
+
+        showCard();
+    }
+
+    function showCard() {
+        if (currentIndex >= activeScenarios.length) {
+            renderResult();
+            return;
+        }
+
+        const current = activeScenarios[currentIndex];
+        document.getElementById('card-img').src = current.img;
+        document.getElementById('card-title').innerText = current.title;
+        document.getElementById('card-text').innerText = current.desc;
+        document.getElementById('badge').innerText = current.category;
+
+        const progress = (currentIndex / activeScenarios.length) * 100;
+        document.getElementById('progress-fill').style.width = progress + '%';
+    }
+
+    function handleChoice(isLiked) {
+        const current = activeScenarios[currentIndex];
+        if (isLiked) {
+            scores[current.category] = (scores[current.category] || 0) + 1;
+            totalLikes += 1;
+        }
+
+        currentIndex++;
+        showCard();
+    }
+
+    function renderResult() {
+        document.getElementById('screen-cards').classList.add('hidden');
+        document.getElementById('screen-result').classList.remove('hidden');
+
+        document.getElementById('main-heading').innerText = "Assessment Complete!";
+        document.getElementById('sub-heading').innerText = "Here is your top recommended direction based on your choices.";
+
+        const breakdownSection = document.getElementById('breakdown-section');
+
+        // Guard: If student passed on everything
+        if (totalLikes === 0) {
+            document.getElementById('res-title').innerText = "No Clear Match Selected";
+            document.getElementById('res-desc').innerText = "You passed on all scenarios. Please refresh the page and select 'Love the vibe' for tasks you find interesting!";
+            breakdownSection.style.display = "none";
+            return;
+        }
+
+        breakdownSection.style.display = "block";
+
+        // Find winner category
+        const maxScore = Math.max(...Object.values(scores));
+        const winners = Object.keys(scores).filter(cat => scores[cat] === maxScore);
+
+        if (winners.length === 1) {
+            const topCategory = winners[0];
+            const info = activeData.categories[topCategory];
+            document.getElementById('res-title').innerText = `Best Match: ${topCategory}`;
+            document.getElementById('res-desc').innerText = info.desc;
+            renderTags(info.options);
+        } else {
+            document.getElementById('res-title').innerText = `Multi-Talented Profile (${winners.join(" & ")})`;
+            document.getElementById('res-desc').innerText = "You showed high interest across multiple areas! Consider hybrid options that combine these fields.";
+            
+            let blendedOptions = [];
+            winners.forEach(w => {
+                blendedOptions.push(...activeData.categories[w].options.slice(0, 2));
+            });
+            renderTags(blendedOptions);
+        }
+
+        // Render Score Bars
+        const barContainer = document.getElementById('score-bars-container');
+        barContainer.innerHTML = "";
+
+        Object.keys(scores).forEach(catName => {
+            const count = scores[catName];
+            // Maximum scenarios per category in data sets is around 2-3
+            const percentage = Math.min(Math.round((count / 2) * 100), 100);
+
+            const scoreItem = document.createElement('div');
+            scoreItem.className = 'score-item';
+            scoreItem.innerHTML = `
+                <div class="score-header">
+                    <span>${catName}</span>
+                    <span>${percentage}%</span>
+                </div>
+                <div class="score-track">
+                    <div class="score-fill" style="width: ${percentage}%;"></div>
+                </div>
+            `;
+            barContainer.appendChild(scoreItem);
+        });
+    }
+
+    function renderTags(items) {
+        const tagContainer = document.getElementById('tag-container');
+        tagContainer.innerHTML = "";
+        items.forEach(item => {
+            const span = document.createElement('span');
+            span.className = 'tag';
+            span.innerText = item;
+            tagContainer.appendChild(span);
+        });
+    }
+</script>
+</body>
+</html>
